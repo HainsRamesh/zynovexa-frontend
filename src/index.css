@@ -1,0 +1,356 @@
+/* Fonts loaded via index.html preload for non-render-blocking delivery */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Robot presenter animations */
+@keyframes robotTalk {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1px); }
+}
+
+@keyframes robotBreathe {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.02); }
+}
+
+@layer base {
+  :root {
+    /* INNOVEXA Design System - Dark Mode First */
+    --background: 222 47% 6%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 47% 8%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 47% 10%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 172 66% 50%;
+    --primary-foreground: 222 47% 6%;
+
+    --secondary: 222 30% 14%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 222 30% 18%;
+    --muted-foreground: 215 20% 55%;
+
+    --accent: 262 83% 58%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 222 30% 16%;
+    --input: 222 30% 16%;
+    --ring: 172 66% 50%;
+
+    --radius: 0.75rem;
+
+    /* Custom tokens */
+    --gradient-primary: linear-gradient(135deg, hsl(172 66% 50%), hsl(192 91% 36%));
+    --gradient-accent: linear-gradient(135deg, hsl(262 83% 58%), hsl(280 70% 50%));
+    --gradient-card: linear-gradient(180deg, hsl(222 47% 10%), hsl(222 47% 8%));
+    --gradient-hero: linear-gradient(135deg, hsl(222 47% 8%) 0%, hsl(222 47% 4%) 50%, hsl(222 47% 8%) 100%);
+    
+    --glow-primary: 0 0 40px hsl(172 66% 50% / 0.3);
+    --glow-accent: 0 0 40px hsl(262 83% 58% / 0.3);
+    
+    --shadow-card: 0 4px 24px -4px hsl(222 47% 4% / 0.5);
+    --shadow-elevated: 0 20px 40px -12px hsl(222 47% 4% / 0.6);
+
+    /* Category colors */
+    --category-technology: 172 66% 50%;
+    --category-healthcare: 340 82% 52%;
+    --category-sustainability: 142 71% 45%;
+    --category-finance: 45 93% 47%;
+    --category-education: 262 83% 58%;
+    --category-infrastructure: 25 95% 53%;
+    --category-manufacturing: 199 89% 48%;
+    --category-agriculture: 84 81% 44%;
+
+    --sidebar-background: 222 47% 7%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 172 66% 50%;
+    --sidebar-primary-foreground: 222 47% 6%;
+    --sidebar-accent: 222 30% 14%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 222 30% 14%;
+    --sidebar-ring: 172 66% 50%;
+
+    /* WhatsApp-style chat tokens */
+    --chat-sent: 153 35% 22%;
+    --chat-sent-foreground: 0 0% 95%;
+    --chat-received: 222 30% 14%;
+    --chat-received-foreground: 210 40% 98%;
+    --chat-reply-sent: 153 35% 16%;
+    --chat-reply-received: 222 30% 10%;
+    --chat-reply-accent-sent: 172 66% 50%;
+    --chat-reply-accent-received: 215 20% 40%;
+  }
+
+  .light {
+    --background: 0 0% 100%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 172 66% 40%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 222 47% 11%;
+
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 9% 46%;
+
+    --accent: 262 83% 58%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 172 66% 40%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    /* Force dark background to prevent white flash during navigation */
+    background-color: #060B16;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+    /* Ensure body also has dark background */
+    background-color: #060B16;
+    min-height: 100vh;
+  }
+
+  /* Prevent white flash during page transitions */
+  #root {
+    background-color: #060B16;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+
+  /* Responsive fluid typography */
+  h1 { font-size: clamp(1.75rem, 4vw + 0.5rem, 3rem); }
+  h2 { font-size: clamp(1.375rem, 3vw + 0.4rem, 2.25rem); }
+  h3 { font-size: clamp(1.125rem, 2vw + 0.35rem, 1.75rem); }
+  h4 { font-size: clamp(1rem, 1.5vw + 0.3rem, 1.375rem); }
+  p, li, span, label, a { font-size: clamp(0.875rem, 0.5vw + 0.75rem, 1rem); }
+
+  code, pre {
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+}
+
+/* Prevent layout shift from Radix scroll-lock — outside @layer for highest specificity */
+html {
+  overflow-y: scroll !important;
+  scrollbar-gutter: stable !important;
+}
+
+html, body, #root {
+  margin-right: 0 !important;
+  padding-right: 0 !important;
+}
+
+/* Completely neutralise Radix / react-remove-scroll body lock so it never
+   hides the scrollbar or adds compensating padding/margin. */
+body[data-scroll-locked] {
+  margin-right: 0 !important;
+  padding-right: 0 !important;
+  overflow-y: scroll !important;
+  overflow-x: hidden !important;
+  /* Prevent any width recalculation */
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* Hide the injected scrollbar-compensation style element */
+[data-remove-scroll-bar] {
+  display: none !important;
+}
+
+/* Prevent Radix inline style overrides on html/body */
+html[style], body[style] {
+  margin-right: 0 !important;
+  padding-right: 0 !important;
+  overflow: initial !important;
+}
+
+html[style] {
+  overflow-y: scroll !important;
+}
+
+@layer utilities {
+  .hero-heading {
+    @apply text-4xl sm:text-5xl md:text-6xl leading-[1.05] font-extrabold;
+  }
+
+  /* Ensure inner highlights don't shrink the hero title */
+  .hero-heading span {
+    font-size: inherit;
+    line-height: inherit;
+    font-weight: inherit;
+  }
+
+  .text-gradient-primary {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-primary);
+  }
+
+  .text-gradient-accent {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-accent);
+  }
+
+  .bg-gradient-primary {
+    background-image: var(--gradient-primary);
+  }
+
+  .bg-gradient-accent {
+    background-image: var(--gradient-accent);
+  }
+
+  .bg-gradient-card {
+    background-image: var(--gradient-card);
+  }
+
+  .bg-gradient-hero {
+    background-image: var(--gradient-hero);
+  }
+
+  .glow-primary {
+    box-shadow: var(--glow-primary);
+  }
+
+  .glow-accent {
+    box-shadow: var(--glow-accent);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .shadow-elevated {
+    box-shadow: var(--shadow-elevated);
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-pulse-slow {
+    animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .animate-gradient {
+    background-size: 200% 200%;
+    animation: gradient 8s ease infinite;
+  }
+
+  .glass {
+    @apply backdrop-blur-xl bg-card/80 border border-border/50;
+  }
+
+  .glass-hover {
+    @apply transition-all duration-300 hover:bg-card/90 hover:border-border;
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes wiggle {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  15% {
+    transform: rotate(-15deg);
+  }
+  30% {
+    transform: rotate(12deg);
+  }
+  45% {
+    transform: rotate(-10deg);
+  }
+  60% {
+    transform: rotate(8deg);
+  }
+  75% {
+    transform: rotate(-5deg);
+  }
+  90% {
+    transform: rotate(3deg);
+  }
+}
+
+.animate-wiggle {
+  animation: wiggle 0.6s ease-in-out;
+}
+
+/* Hide scrollbar utility */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-background;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-muted rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-muted-foreground/50;
+}
